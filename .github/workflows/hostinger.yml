@@ -1,0 +1,47 @@
+name: Publish Hostinger build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VITE_PUBLIC_SITE_URL: https://sponsorevidence.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:sites
+      - name: Publish static files
+        run: |
+          deploy_dir="$RUNNER_TEMP/hostinger-production"
+          if git ls-remote --exit-code --heads origin hostinger-production; then
+            git fetch origin hostinger-production
+            git worktree add --detach "$deploy_dir" FETCH_HEAD
+          else
+            git worktree add --detach "$deploy_dir" HEAD
+            git -C "$deploy_dir" switch --orphan hostinger-production
+          fi
+          cp scripts/hostinger.htaccess dist/client/.htaccess
+          rsync -a --delete --exclude=.git dist/client/ "$deploy_dir/"
+          git -C "$deploy_dir" add --all
+          if git -C "$deploy_dir" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$deploy_dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build ${GITHUB_SHA:0:12} for Hostinger"
+          git -C "$deploy_dir" push origin HEAD:refs/heads/hostinger-production
