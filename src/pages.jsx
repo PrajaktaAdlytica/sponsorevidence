@@ -6,10 +6,10 @@ import { Graphic, ReportArt } from './visuals';
 import { ProductEvidence, ProductScene } from './product-scenes';
 import { DEMO_LABEL, downloadJson, recordEvent, staticExample, Workbench } from './workbench';
 import { Icon } from './icons';
-import { NewsPage } from './news';
+import { NewsAnnouncement, NewsPage } from './news';
 
 function Hero({label,title,lead,children,art}) {
-  return <section className="page-hero"><div className={`wrap ${art?'split':''}`}><div className="page-hero-copy"><p className="eyebrow" data-reveal="up">{label}</p><h1 className={title.includes('SponsorEvidence') ? 'brand-title' : undefined} data-reveal="up">{title}</h1><p className="hero-desc" data-reveal="left">{lead}</p>{children}</div>{art&&<div className="page-art" data-reveal="right"><Graphic kind={art}/></div>}</div></section>;
+  return <section className="page-hero"><div className={`wrap ${art?'split':''}`}><div className="page-hero-copy"><NewsAnnouncement/><p className="eyebrow" data-reveal="up">{label}</p><h1 className={title.includes('SponsorEvidence') ? 'brand-title' : undefined} data-reveal="up">{title}</h1><p className="hero-desc" data-reveal="left">{lead}</p>{children}</div>{art&&<div className="page-art" data-reveal="right"><Graphic kind={art}/></div>}</div></section>;
 }
 function FeatureList({parts,art}) {
   return <section className="chapter sky"><div className="wrap feature-list">
@@ -40,6 +40,7 @@ function ProductDetail({ item }) {
       <div className="wrap split">
         <div className="product-hero-content">
           <a className="product-back text-link" href="/platform" data-product-reveal="left"><Icon name="left"/> All products</a>
+          <NewsAnnouncement/>
           <p className="eyebrow product-kicker" data-product-reveal="up"><span className="product-hero-icon"><Icon name={item.art}/></span>{item.name}</p>
           <h1 id="product-title" data-product-reveal="left">{item.job}</h1>
           <p className="hero-desc" data-product-reveal="left">{item.copy}</p>
@@ -84,7 +85,7 @@ export function DemoLanding(){
   return <><Hero label={DEMO_LABEL} title="Audit a fictional opening replay." lead="Read the agreement, compare the main broadcast and official vertical feed, then choose how the record should read." art="report"><div className="actions"><Demo direct text="Start the walkthrough"/><a className="btn light" href="/demo/buyer-account">Open simulated buyer account</a></div></Hero><section className="chapter sky"><div className="wrap split"><Lead title="Two placements. Two evidence states." copy="PA-001 has a source-backed discrepancy for review. PA-002 remains open until a venue source is available."/><ReportArt/></div></section></>;
 }
 export function DemoPage(){
-  return <section className="chapter ink demo-page"><div className="wrap"><p className="eyebrow">{DEMO_LABEL}</p><h1>Placement Audit workbench.</h1><p className="hero-desc">Review the signed schedule, inspect sources and save a simulated decision in this browser.</p><Workbench/></div></section>;
+  return <section className="chapter ink demo-page"><div className="wrap"><NewsAnnouncement/><p className="eyebrow">{DEMO_LABEL}</p><h1>Placement Audit workbench.</h1><p className="hero-desc">Review the signed schedule, inspect sources and save a simulated decision in this browser.</p><Workbench/></div></section>;
 }
 const buyerRows=[
   ['Buyer and budget owner','Morgan Hale · Head of Partnership Reporting'],

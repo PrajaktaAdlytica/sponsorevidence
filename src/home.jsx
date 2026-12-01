@@ -43,11 +43,11 @@ function ReplayComparison() {
 
 export function Home({ motion }){
   return <>
-    <NewsAnnouncement/>
     <section className="cinema" aria-labelledby="cinema-title">
       <MotionPlate className="cinema-plate" src="/stadium-motion.mp4" poster="/stadium-night.webp" motion={motion} mode="loop"/>
       <div className="wrap cinema-inner">
         <div className="cinema-copy">
+          <NewsAnnouncement/>
           <p className="eyebrow" data-cinema-reveal="left">Sports sponsorship delivery verification</p>
           <h1 id="cinema-title" data-cinema-reveal="left">Check whether sponsors received the placements they bought.</h1>
           <p className="cinema-deck" data-cinema-reveal="left">Compare the feeds you delivered with the placement schedule. Inspect the approved mark, the clip and the agreement term behind each finding.</p>

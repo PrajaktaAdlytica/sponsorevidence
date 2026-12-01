@@ -3,6 +3,7 @@ import { faq, info, solutions } from './content';
 import { AboutExhibit, PricingPath, RoleExhibit, UseCaseMap } from './editorial-scenes';
 import { Icon } from './icons';
 import { ReportArt } from './visuals';
+import { NewsAnnouncement } from './news';
 
 function FieldHero({ label, title, copy, icon, visual, section, jump, children, back }) {
   return <section className="editorial-hero" aria-labelledby="editorial-title">
@@ -10,6 +11,7 @@ function FieldHero({ label, title, copy, icon, visual, section, jump, children, 
     <div className="wrap split">
       <div className="editorial-copy">
         {back && <a className="editorial-back text-link" href="/solutions" data-page-reveal="left"><Icon name="left"/> All use cases</a>}
+        <NewsAnnouncement/>
         <p className="eyebrow editorial-kicker" data-page-reveal="up"><Icon name={icon}/>{label}</p>
         <h1 id="editorial-title" data-page-reveal="left">{title}</h1>
         <p className="hero-desc" data-page-reveal="left">{copy}</p>
