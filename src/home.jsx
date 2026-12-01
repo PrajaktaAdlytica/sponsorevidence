@@ -1,3 +1,4 @@
+import { NewsAnnouncement } from './news';
 import { useState } from 'react';
 import { offers, solutions, roles } from './content';
 import { Cards, Demo, FAQ, Lead, Pilot, Pricing, Scorecard } from './chrome';
@@ -42,6 +43,7 @@ function ReplayComparison() {
 
 export function Home({ motion }){
   return <>
+    <NewsAnnouncement/>
     <section className="cinema" aria-labelledby="cinema-title">
       <MotionPlate className="cinema-plate" src="/stadium-motion.mp4" poster="/stadium-night.webp" motion={motion} mode="loop"/>
       <div className="wrap cinema-inner">

@@ -6,6 +6,7 @@ import { Graphic, ReportArt } from './visuals';
 import { ProductEvidence, ProductScene } from './product-scenes';
 import { DEMO_LABEL, downloadJson, recordEvent, staticExample, Workbench } from './workbench';
 import { Icon } from './icons';
+import { NewsPage } from './news';
 
 function Hero({label,title,lead,children,art}) {
   return <section className="page-hero"><div className={`wrap ${art?'split':''}`}><div className="page-hero-copy"><p className="eyebrow" data-reveal="up">{label}</p><h1 className={title.includes('SponsorEvidence') ? 'brand-title' : undefined} data-reveal="up">{title}</h1><p className="hero-desc" data-reveal="left">{lead}</p>{children}</div>{art&&<div className="page-art" data-reveal="right"><Graphic kind={art}/></div>}</div></section>;
@@ -140,6 +141,7 @@ export function SignIn(){
     </div></section></>;
 }
 export function resolvePage(path){
+  if(path==='/news')return <NewsPage/>;
   if(path==='/about')return <AboutPage/>;
   if(info[path])return <InfoPage page={info[path]}/>;
   if(path==='/demo')return <DemoLanding/>;

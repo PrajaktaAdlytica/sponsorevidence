@@ -296,6 +296,12 @@ tbody th span{display:block;font-weight:500;font-size:.77rem}
 .page-hero{padding:clamp(50px,7vw,110px) 0}
 .page-hero-copy{min-width:0;container-type:inline-size}
 .page-hero h1{max-width:17ch}
+.news-announcement{background:var(--mint);color:var(--ink)}
+.news-announcement-link{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap;padding-block:.7rem;font-weight:750;font-size:.9rem}
+.news-announcement-link:hover{text-decoration:underline;text-underline-offset:.2em}
+.news-article{max-width:790px}
+.news-article h2{margin-top:2rem;font-size:clamp(1.6rem,3vw,2.4rem)}
+.news-article p+h2,.news-article h2+p,.news-article p+p{margin-top:1rem}
 .page-hero .brand-title{overflow-wrap:anywhere;font-size:min(clamp(3.05rem,5.2vw,5.6rem),12.7cqi)}
 .feature-list{display:grid;gap:26px}
 .feature-list article{padding:26px;background:var(--paper);border:1px solid var(--line)}

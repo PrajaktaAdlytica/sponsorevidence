@@ -8,7 +8,7 @@ import { useAtlasMotion } from './motion';
 const path=location.pathname.replace(/\/+$/,'') || '/';
 const home=path==='/';
 const workflow=path.startsWith('/demo/')||['/evaluation/request','/contact','/sign-in','/privacy','/terms'].includes(path);
-const labels={'/platform':'Platform','/solutions':'Use cases','/demo':'Demo','/demo/placement-audit':'Placement Audit workbench','/demo/buyer-account':'Simulated buyer account','/evaluation':'Paid pilot','/evaluation/request':'Pilot request','/pricing':'Pricing','/contact':'Contact','/sign-in':'Sign in'};
+const labels={'/news':'Company news','/platform':'Platform','/solutions':'Use cases','/demo':'Demo','/demo/placement-audit':'Placement Audit workbench','/demo/buyer-account':'Simulated buyer account','/evaluation':'Paid pilot','/evaluation/request':'Pilot request','/pricing':'Pricing','/contact':'Contact','/sign-in':'Sign in'};
 const slug=path.split('/').at(-1);
 const routeLabel=info[path]?.name||labels[path]||[...offers,...solutions].find(item=>item.key===slug)?.name;
 const reduceMotion = '(prefers-reduced-motion: reduce)';

@@ -126,7 +126,7 @@ const footerLinks = [
   ['Products', [['Platform overview', '/platform'], ...offers.map(offer => [offer.name, '/platform/' + offer.key])]],
   ['Use cases', solutions.map(item => [item.name, '/solutions/' + item.key])],
   ['Resources', [['Live demo', '/demo'], ['Paid evaluation', '/evaluation'], ['Pricing', '/pricing'], ['Methodology', '/resources/methodology'], ['Sources', '/resources/sources']]],
-  ['Company', [['About', '/about'], ['Contact', '/contact'], ['Sign in', '/sign-in'], ['Data & permissions', '/trust']]],
+  ['Company', [['About', '/about'], ['News', '/news'], ['Contact', '/contact'], ['Sign in', '/sign-in'], ['Data & permissions', '/trust']]],
 ];
 
 export function Footer() {
