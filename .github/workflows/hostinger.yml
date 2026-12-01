@@ -38,7 +38,7 @@ jobs:
             git -C "$deploy_dir" switch --orphan hostinger-production
           fi
           cp scripts/hostinger.htaccess dist/client/.htaccess
-          rsync -a --delete --exclude=.git dist/client/ "$deploy_dir/"
+          rsync -a --checksum --delete --exclude=.git dist/client/ "$deploy_dir/"
           git -C "$deploy_dir" add --all
           if git -C "$deploy_dir" diff --cached --quiet; then
             exit 0
