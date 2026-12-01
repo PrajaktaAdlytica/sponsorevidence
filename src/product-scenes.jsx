@@ -1,3 +1,4 @@
+import { formatBusinessDate } from './company';
 import { useState } from 'react';
 import fixture from './demo.json';
 import { Clause, Shot, Stadium, Timeline } from './visuals';
@@ -30,7 +31,7 @@ function AssetRegistry() {
       <strong>NORTHLINE</strong>
       <figcaption>Approved wordmark · {variant.toLowerCase()} treatment</figcaption>
     </figure>
-    <dl className="scene-facts"><div><dt>Source ID</dt><dd>{artwork.id}</dd></div><div><dt>Version</dt><dd>{artwork.version}</dd></div><div><dt>Effective date</dt><dd>{artwork.date}</dd></div></dl>
+    <dl className="scene-facts"><div><dt>Source ID</dt><dd>{artwork.id}</dd></div><div><dt>Version</dt><dd>{artwork.version}</dd></div><div><dt>Effective date</dt><dd>{formatBusinessDate(artwork.date)}</dd></div></dl>
     <div className="scene-end"><span className="status good"><Icon name="check"/> Approved reference</span><span>For fictional preview use</span></div>
   </Panel>;
 }
@@ -53,7 +54,7 @@ function ExposureMonitor() {
       <Timeline venue={index === 2}/>
       <span className="exposure-playhead" aria-hidden="true"/>
     </div>
-    <div className="scene-end"><span>{source.id} · {source.version}</span><span>{source.date}</span></div>
+    <div className="scene-end"><span>{source.id} · {source.version}</span><span>{formatBusinessDate(source.date)}</span></div>
   </Panel>;
 }
 
@@ -97,7 +98,7 @@ function ReportPreview() {
         </ol>
       </div>}
     </div>
-    <div className="scene-end"><span>18 October 2026</span><span>Commercial decision pending</span></div>
+    <div className="scene-end"><span>{formatBusinessDate(replayCase.event_date)}</span><span>Commercial decision pending</span></div>
   </Panel>;
 }
 

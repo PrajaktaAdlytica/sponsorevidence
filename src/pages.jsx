@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { offers, solutions, info } from './content';
-import { Cards, Demo, Lead, Pilot, Scorecard } from './chrome';
+import { Cards, CompanyContact, Demo, Lead, Pilot, Scorecard } from './chrome';
 import { AboutPage, PricingPage, UseCaseDetail, UseCaseIndex } from './editorial-pages';
 import { Graphic, ReportArt } from './visuals';
 import { ProductEvidence, ProductScene } from './product-scenes';
@@ -123,7 +123,7 @@ export function Intake({contact=false}){
       <button className="btn primary" type="submit">{contact?'Prepare inquiry':'Prepare pilot request'}</button>
       {receipt&&<div role="status" className="receipt"><strong>Preview record prepared in this browser.</strong><button type="button" className="text-link" onClick={()=>downloadJson('SponsorEvidence-local-inquiry.json',receipt)}>Download your record</button></div>}
     </form></div>
-    <aside className="intake-aside"><h2>{contact?'Before reaching out':'Proposed scope'}</h2><p>{contact?'Discuss the workflow and who can authorize access.':'Placement Audit · 30 authorized event-hours proposed. Price quoted after scope.'}</p><ReportArt/><a className="text-link" href="/privacy">Read preview privacy details</a></aside>
+    <aside className="intake-aside"><h2>{contact?'Before reaching out':'Proposed scope'}</h2><p>{contact?'Discuss the workflow and who can authorize access.':'Placement Audit · 30 authorized event-hours proposed. Price quoted after scope.'}</p>{contact&&<CompanyContact/>}<ReportArt/><a className="text-link" href="/privacy">Read preview privacy details</a></aside>
   </div></section></>;
 }
 export function SignIn(){

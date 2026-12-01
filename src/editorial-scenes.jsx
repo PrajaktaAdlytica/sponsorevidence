@@ -81,8 +81,8 @@ export function PricingPath() {
   return <div className="editorial-exhibit pricing-path">
     <div className="exhibit-heading"><div><span className="micro"><Icon name="clause"/> Proposed commercial model</span><h2>Start with one event package.</h2></div></div>
     <ol className="pricing-journey exhibit-progress">
-      <li data-exhibit-reveal="left"><Icon name="clause"/><div><span className="micro">Paid evaluation</span><strong>Placement Audit</strong><p>30 authorized event-hours proposed</p></div><span className="journey-price">Quoted after scope</span></li>
-      <li data-exhibit-reveal="right"><Icon name="report"/><div><span className="micro">Proposed annual license</span><strong>Rights-holder license</strong><p>Based on broadcast hours and sponsors</p></div><span className="journey-price">$42,000 / year<small>Planning hypothesis</small></span></li>
+      <li data-exhibit-reveal="left"><Icon name="clause"/><div><span className="micro">Paid evaluation</span><strong>Placement Audit</strong><p>30 authorized event-hours proposed · quoted in PLN</p></div><span className="journey-price">Quoted after scope</span></li>
+      <li data-exhibit-reveal="right"><Icon name="report"/><div><span className="micro">Proposed annual license</span><strong>Rights-holder license</strong><p>Based on broadcast hours and sponsors</p></div><span className="journey-price">Quoted in PLN<small>After scope review</small></span></li>
     </ol>
   </div>;
 }

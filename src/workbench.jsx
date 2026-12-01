@@ -1,3 +1,4 @@
+import { formatBusinessDate } from './company';
 import { useEffect, useState } from 'react';
 import fixture from './demo.json';
 import { Clause, Shot, Timeline } from './visuals';
@@ -87,14 +88,14 @@ export function Workbench({preview=false}) {
         {!preview && <a className="text-link" href="/demo/buyer-account">Open simulated buyer account</a>}
       </aside>
       <div className="workbench-media">
-        <div className="artifact-rule"><strong>{isVenue ? 'Venue coverage' : 'Media review'}</strong><span>18 Oct 2026</span></div>
+        <div className="artifact-rule"><strong>{isVenue ? 'Venue coverage' : 'Media review'}</strong><span>{formatBusinessDate(item.event_date)}</span></div>
         {isVenue ? <div className="coverage-panel"><span className="status pending">Source needed</span><h3>Coverage ends before halftime.</h3><Timeline venue/><p>{item.unresolved_gap.needed}</p></div> : <>
           <div className="players"><Shot seconds={seconds}/><Shot vertical seconds={seconds}/></div>
           <div className="play-control"><button type="button" className="control" onClick={()=>{if(seconds>=5)setSeconds(0);setPlaying(!playing);}}><Icon name={playing ? 'pause' : 'play'}/> {playing?'Pause':'Play still sequence'}</button><label><span className="visually-hidden">Shared replay time</span><input type="range" min="0" max="5" step=".25" value={seconds} aria-valuetext={timecode} onChange={e=>{setPlaying(false);setSeconds(Number(e.target.value));}}/></label><output aria-live="off">{timecode}</output></div>
           <p className="small static-note">Fictional still sequence with a simulated exposure window.</p>
         </>}
         <button type="button" className="text-link source-toggle" aria-expanded={sourceTab} onClick={()=>{setSourceTab(!sourceTab);recordEvent('reviewer_interaction','inspect_source');}}>{sourceTab?'Hide source references':'Inspect source references'}</button>
-        {sourceTab && <div className="source-list">{item.sources.map(src=><div key={src.id}><strong>{src.name || src.type}</strong><span>{src.id} · {src.version} · {src.date}</span><span>{src.available_range ? src.available_range.start + '–' + src.available_range.end : 'Approved artwork reference'}</span></div>)}</div>}
+        {sourceTab && <div className="source-list">{item.sources.map(src=><div key={src.id}><strong>{src.name || src.type}</strong><span>{src.id} · {src.version} · {formatBusinessDate(src.date)}</span><span>{src.available_range ? src.available_range.start + '–' + src.available_range.end : 'Approved artwork reference'}</span></div>)}</div>}
       </div>
       <div className="workbench-decision">
         <Clause venue={isVenue}/>

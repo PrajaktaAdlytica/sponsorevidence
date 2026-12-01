@@ -3,6 +3,7 @@ import { offers, solutions, faq, metrics } from './content';
 import { Graphic } from './visuals';
 import { recordEvent } from './workbench';
 import { Icon } from './icons';
+import { businessLocation, contactEmail } from './company';
 
 export function Brand({ reversed = false }) {
   return (
@@ -132,7 +133,7 @@ export function Footer() {
   return <footer className="footer">
     <div className="wrap">
       <div className="footer-mast">
-        <div><Brand reversed/><p>Sports sponsorship delivery verification.</p></div>
+        <div><Brand reversed/><p>Sports sponsorship delivery verification.</p><CompanyContact/></div>
         <div className="footer-action">
           <p>Open the fictional audit or discuss a paid evaluation.</p>
           <div className="actions"><Demo className="white-outline"/><Pilot className="accent" placement="footer"/></div>
@@ -147,6 +148,12 @@ export function Footer() {
       </div>
     </div>
   </footer>;
+}
+export function CompanyContact() {
+  return <address className="company-contact">
+    <span>{businessLocation}</span>
+    <span>{contactEmail} <small>· Email inactive</small></span>
+  </address>;
 }
 export function Lead({label,title,copy,children}){
   return <div className="section-lead">
@@ -164,7 +171,7 @@ export function Cards({items,base='/platform'}){
   </article>)}</div>;
 }
 export function Pricing(){
-  return <div className="pricing-grid"><article className="price-card" data-reveal="left"><span className="eyebrow">First paid evaluation</span><h3>Placement Audit</h3><p className="price">Quoted after scope</p><p>One agreed event package, feed set and reviewer protocol.</p><ul><li>Proposed sample of 30 authorized event-hours</li><li>Comparison with your reporting baseline</li><li>Reviewed evidence and evaluation scorecard</li></ul><Pilot text="Discuss a pilot quote" placement="price"/></article><article className="price-card" data-reveal="right"><span className="eyebrow">Proposed annual license</span><h3>Rights-holder license</h3><p className="price">$42,000 <small>/ year</small></p><p><strong>Planning hypothesis.</strong> Quote depends on broadcast hours and sponsor count.</p><ul><li>Scope agreed separately during discovery</li><li>Four proposed workflow modules</li><li>Renewal and implementation to evaluate</li></ul><a className="btn light" href={location.pathname.replace(/\/+$/,'') === '/pricing' ? '/evaluation' : '/pricing'}>{location.pathname.replace(/\/+$/,'') === '/pricing' ? 'Review the evaluation' : 'View proposed pricing'}</a></article></div>;
+  return <div className="pricing-grid"><article className="price-card" data-reveal="left"><span className="eyebrow">First paid evaluation</span><h3>Placement Audit</h3><p className="price">Quoted after scope</p><p>One agreed event package, feed set and reviewer protocol.</p><ul><li>Proposed sample of 30 authorized event-hours</li><li>Comparison with your reporting baseline</li><li>Reviewed evidence and evaluation scorecard</li></ul><Pilot text="Discuss a pilot quote" placement="price"/></article><article className="price-card" data-reveal="right"><span className="eyebrow">Proposed annual license</span><h3>Rights-holder license</h3><p className="price">Quoted in PLN</p><p><strong>Planning hypothesis.</strong> Quote depends on broadcast hours and sponsor count. The pilot is also quoted in PLN.</p><ul><li>Scope agreed separately during discovery</li><li>Four proposed workflow modules</li><li>Renewal and implementation to evaluate</li></ul><a className="btn light" href={location.pathname.replace(/\/+$/,'') === '/pricing' ? '/evaluation' : '/pricing'}>{location.pathname.replace(/\/+$/,'') === '/pricing' ? 'Review the evaluation' : 'View proposed pricing'}</a></article></div>;
 }
 export function Scorecard(){
   return <div id="scorecard" className="scorecard"><div className="artifact-rule"><strong>Evaluation scorecard</strong><span>30 authorized event-hours proposed</span></div><div className="table-scroll" tabIndex="0" role="region" aria-label="Pilot scorecard table"><table><thead><tr><th>Measure</th><th>Current baseline</th><th>Placement Audit</th><th>Agreed threshold</th></tr></thead><tbody>{metrics.map(([name,copy])=><tr key={name}><th scope="row">{name}<span>{copy}</span></th><td>To record</td><td>To record</td><td>To agree</td></tr>)}</tbody></table></div></div>;

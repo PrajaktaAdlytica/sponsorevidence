@@ -281,6 +281,9 @@ tbody th span{display:block;font-weight:500;font-size:.77rem}
 .footer-mast,.footer-end {display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .footer-mast {padding-bottom:28px;border-bottom:1px solid #ffffff47}
 .footer-mast p {font-size:.94rem;color:#c9ddd2;margin-top:8px}
+.company-contact{display:grid;gap:5px;margin:12px 0;font-size:.84rem;font-style:normal;overflow-wrap:anywhere}
+.footer .company-contact{color:#c9ddd2}
+.company-contact small{font-size:.78rem}
 .footer-action .actions {margin-top:8px}
 .footer-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:34px 0}
 .footer-grid section {display:flex;flex-direction:column;gap:8px}

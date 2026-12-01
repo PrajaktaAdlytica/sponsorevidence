@@ -1,3 +1,4 @@
+import { formatBusinessDate } from './company';
 import { useState } from 'react';
 
 const feeds = [
@@ -19,7 +20,7 @@ export function Stadium({compact=false}) {
       </div>}
       {!compact && <span className="map-coordinate">MERIDIAN COAST CUP</span>}
     </div>
-    <figcaption className="map-caption"><strong>{feeds[active].name}</strong><span>{feeds[active].id} · {feeds[active].version} · {feeds[active].format}</span><span>18 Oct 2026</span></figcaption>
+    <figcaption className="map-caption"><strong>{feeds[active].name}</strong><span>{feeds[active].id} · {feeds[active].version} · {feeds[active].format}</span><span>{formatBusinessDate('2026-10-18')}</span></figcaption>
   </figure>;
 }
 
@@ -54,7 +55,7 @@ export function Clause({venue=false}) {
 
 export function ReportArt() {
   return <div className="report-art">
-    <span className="micro">Meridian Coast Cup · 18 Oct 2026</span>
+    <span className="micro">Meridian Coast Cup · {formatBusinessDate('2026-10-18')}</span>
     <h3>Placement evidence</h3>
     <div className="report-grid"><img src="/replay.webp" alt="Replay still attached as an evidence exhibit" width="1672" height="941" loading="lazy"/><div><span className="micro">S-04 · PA-001</span><p>Required vertical replay</p><span className="status discrepancy">Confirmed discrepancy</span></div></div>
     <div className="artifact-rule"><span>S-09 · PA-002</span><strong>Open · coverage incomplete</strong></div>

@@ -10,11 +10,11 @@ The local preview for this build is at [127.0.0.1:4175](http://127.0.0.1:4175/).
 
 The project can be installed with `npm ci`, run with `npm run dev`, and packaged with `npm run build`. The build emits its static client and a Sites-compatible Worker. Run `npm run test:sites` to verify Worker routing and asset handling. A static host needs to fall back to the client index on app routes.
 
-## Connect to Vercel
+## Production on Hostinger
 
-Import this GitHub repository from [Vercel's New Project screen](https://vercel.com/new). Use the repository root (`.`) and `main` as the production branch. The checked-in `vercel.json` sets the Vite preset, `npm ci` install command, `npm run build` build command, `dist/client` output directory, and the fallback for direct links to app routes.
+[sponsorevidence.com](https://sponsorevidence.com/) is the live Hostinger site. Push a reviewed change to `main` in `PrajaktaAdlytica/sponsorevidence`. The [Publish Hostinger build workflow](.github/workflows/hostinger.yml) runs `npm ci`, `npm run build`, and the Sites tests, then publishes `dist/client` to `hostinger-production`. Hostinger’s Git integration deploys that branch. Keep the workflow’s Apache rewrite file so direct links resolve to the app.
 
-Deploy from the import screen. After deployment, open `/pricing` and `/demo/placement-audit` directly to verify the route fallback. For social sharing, set the optional `VITE_PUBLIC_SITE_URL` variable to the public HTTPS origin you plan to share, then redeploy so the share image uses an absolute URL.
+After the workflow succeeds, check the live homepage, `/contact`, `/pricing`, and `/demo/placement-audit` over HTTPS. Verify the new content actually reached Hostinger. The workflow sets `VITE_PUBLIC_SITE_URL` for absolute social-sharing image URLs. Publish funding announcements only after approval of the deal details and publication date.
 
 ## Preview behavior
 
@@ -22,6 +22,6 @@ Deploy from the import screen. After deployment, open `/pricing` and `/demo/plac
 - Review decisions are stored in the current browser. The downloadable JSON distinguishes the two cases and labels the dataset as simulated.
 - Pilot and contact forms produce downloadable local records. Sign-in is a concept flow.
 - Interaction counts are stored in session storage without personal or case data.
-- No production analytics, form delivery, identity provider or public deployment are configured.
+- Production analytics, form delivery and an identity provider are pending. `hello@sponsorevidence.com` is displayed as inactive.
 
 See [the design refresh and reference studies](design-refresh.md), [design and browser QA](design-qa.md), the [audit fixture](src/demo.json), the [site structure and copy](docs/SponsorEvidence-Website-IA-and-Copy.md), and the [Touchline brand kit](docs/branding/Touchline-brand-kit.zip).
